@@ -34,7 +34,6 @@
   .btns { display:flex; flex-direction:column; gap: 10px; }
   .btns a { display:block; text-decoration:none; font-size: 16px; padding: 13px 14px; border-radius: 10px; border:1px solid var(--gold-dk); }
   .btns a.apple { background:#111; color:#fff; border-color:#111; }
-  .btns a.google { background:#fff; color:#222; border-color:#bbb; }
   .btns a.balance { background: linear-gradient(#e6cf9c,#c9a86a); color:#3f2f18; }
   .footer { margin-top: 16px; font-size: 13px; line-height: 1.5; color:#7a6750; }
   .footer a { color:#7a6750; }
@@ -51,12 +50,93 @@
   .prompt { position:absolute; bottom: calc(46px + env(safe-area-inset-bottom)); left:0; right:0; font-size: 15px; color:#8a7450; letter-spacing:.3px; animation: nudge 1.8s ease-in-out infinite; }
   @keyframes nudge { 0%,100% { transform: translateX(0); opacity:.75 } 50% { transform: translateX(-8px); opacity:1 } }
 
+
+  .cover.locked { cursor: default; }
+  .pinbox { margin-top: 18px; display:flex; flex-direction:column; align-items:center; gap:10px; width:100%; max-width:280px; }
+  .pinlabel { font-size: 15px; color:#7a6750; font-style: italic; }
+  .pinbox input { width: 170px; height: 56px; font-family: Georgia, serif; font-size: 32px; letter-spacing: 12px; text-indent: 12px; text-align:center; color:#4a3b2a; background:#fffdf8; border:1.5px solid var(--gold); border-radius: 10px; outline:none; box-shadow: inset 0 1px 2px rgba(120,90,40,.12); }
+  .pinbox input:focus { border-color: var(--gold-dk); box-shadow: 0 0 0 3px rgba(201,168,106,.25); }
+  .pinbox button { width: 170px; height: 48px; font-family: Georgia, serif; font-size: 17px; color:#3f2f18; background: linear-gradient(#e6cf9c,#c9a86a); border:1px solid var(--gold-dk); border-radius: 10px; cursor:pointer; box-shadow: 0 1px 2px rgba(0,0,0,.1); }
+  .pinerr { min-height: 18px; font-size: 14px; color:#a1504f; }
+  .pinbox.shake { animation: shake .45s ease-in-out; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
+  .prompt { display:none; }
+  .prompt.show { display:block; }
+  @media (max-height: 700px) { .wreath { width: 160px; height: 160px; } .cover h1 { font-size: 36px; } }
   #confetti { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index: 20; }
   @media (min-width: 431px) { body { align-items:center; padding: 20px 0; } .stage { min-height: min(900px, calc(100dvh - 40px)); border-radius: 6px; overflow: hidden; } .inside { min-height: min(900px, calc(100dvh - 40px)); } }
+
+  /* Greeting-card proportions (5:7) */
+  body { min-height:100dvh; align-items:center; padding: 10px; overflow-x:hidden; overflow-y:auto; }
+  .stage { width: min(100%, 400px, calc((100dvh - 20px) * 5 / 7)); max-width: 400px; height: min(580px, calc(100dvh - 20px)); min-height: 0; aspect-ratio: 5 / 7; border-radius: 6px; overflow: hidden; }
+  .inside { position:absolute; inset:0; min-height:0; height:100%; overflow-y:auto; -webkit-overflow-scrolling:touch; padding: 20px 18px 14px; }
+  .inside h2 { margin: 2px 0 0; font-size: 26px; }
+  .inside .to { font-size: 14px; margin-bottom: 6px; }
+  .msg { font-size: 15px; line-height: 1.42; margin: 2px 4px 4px; }
+  .sig { font-size: 14px; margin: 0 0 8px; }
+  .voice { margin: 0 0 8px; }
+  .voice button { font-size: 13px; padding: 6px 13px; }
+  .gift { padding: 10px 12px 8px; border-radius: 12px; overflow: visible; }
+  .gift .rest { font-size: 12px; }
+  .gift .amt { font-size: 34px; margin: 0 0 6px; }
+  .qrwrap { padding: 9px; }
+  .qrwrap img { width: 150px; height: 150px; }
+  .scan { margin: 4px 0 8px; }
+  .btns { gap: 7px; }
+  .btns a { font-size: 15px; padding: 9px 12px; border-radius: 9px; }
+  .footer { margin-top: 8px; font-size: 12px; line-height: 1.4; }
+  .close { margin-top: 4px; padding: 4px 8px; font-size: 13px; }
+  .cover .face { padding: 22px 22px; justify-content: center; }
+  .wreath { width: 128px; height: 128px; }
+  .cover h1 { font-size: 34px; margin: 8px 0 2px; }
+  .cover .for { font-size: 16px; }
+  .pinbox { margin-top: 12px; gap: 8px; }
+  .pinlabel { font-size: 14px; }
+  .pinbox input { width: 160px; height: 50px; font-size: 30px; }
+  .pinbox button { width: 160px; height: 44px; font-size: 16px; }
+  .pinerr { min-height: 16px; font-size: 13px; }
+  .prompt { bottom: 30px; }
+  @media (max-height: 560px) { .wreath { width: 96px; height: 96px; } .cover h1 { font-size: 28px; } .pinbox { margin-top: 8px; gap: 6px; } .pinbox input { height: 44px; } .pinbox button { height: 40px; } }
+
+  /* Apple Wallet only */
+  .btns { gap: 6px; align-items: center; }
+  .btns a.apple { display:inline-flex; align-items:center; justify-content:center; gap: 10px; background:#000; color:#fff; border:1px solid #333; border-radius:10px; padding: 8px 18px 8px 12px; min-width: 210px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; text-align:left; }
+  .btns a.apple .walleticon { display:block; flex:none; }
+  .btns a.apple .wl { display:flex; flex-direction:column; line-height:1.05; }
+  .btns a.apple .wl small { font-size: 10px; font-weight: 400; letter-spacing: .1px; }
+  .btns a.apple .wl span { font-size: 17px; font-weight: 500; }
+  .btns a.balance { background:none; border:none; color:#8a7450; font-size: 13px; padding: 4px 8px; text-decoration: underline; border-radius: 0; }
+
+  .cardinfo { font-family: 'SF Mono', Menlo, Consolas, 'Courier New', monospace; font-size: 12px; color:#5a4a36; margin: 6px 0 2px; letter-spacing: .2px; cursor: pointer; user-select: text; -webkit-user-select: text; }
+  .cardinfo .lbl { color:#8a7860; font-family: Georgia, serif; }
+  .scan { margin: 2px 0 8px; }
+  .inside > .frame { display:none; }
+  .stageframe { z-index: 6; }
+
+  /* fit inside on one card */
+  .inside { padding: 16px 16px 8px; }
+  .inside h2 { font-size: 23px; }
+  .inside .to { margin-bottom: 3px; font-size: 13px; }
+  .msg { font-size: 14px; line-height: 1.32; margin: 1px 2px 2px; }
+  .sig { margin: 0 0 5px; font-size: 13px; }
+  .voice { margin: 0 0 6px; }
+  .voice button { padding: 4px 12px; }
+  .gift { padding: 7px 12px 4px; }
+  .gift .amt { font-size: 28px; margin: 0 0 4px; }
+  .qrwrap { padding: 6px; }
+  .qrwrap img { width: 112px; height: 112px; }
+  .cardinfo { margin: 4px 0 1px; }
+  .scan { display: none; }
+  .btns a.apple { padding: 6px 16px 6px 10px; }
+  .footer { margin-top: 4px; line-height: 1.3; font-size: 11.5px; }
+  .close { margin-top: 0; padding: 2px 8px; }
+
+  #snow { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index: 19; }
 </style>
 </head>
 <body>
 <main class="stage" id="stage">
+  <div class="frame stageframe"></div>
   <section class="inside paper" aria-label="Gift card">
     <div class="frame"></div>
     <h2>Merry Christmas</h2>
@@ -70,12 +150,20 @@
     <div class="gift">
       <div class="rest">Patricia's of Toms River</div>
       <div class="amt">$200</div>
-      <div class="qrwrap"><img src="./qr.png" width="180" height="180" alt="Gift card QR code"></div>
+      <div class="qrwrap"><img id="qrImg" width="180" height="180" alt="Gift card QR code"></div>
+      <div class="cardinfo" id="cardInfo" title="Tap to copy card number"></div>
       <div class="scan">Scan at Patricia's of Toms River</div>
       <div class="btns">
-        <a class="apple" href="https://www.toasttab.com/giftcards/walletPass/SdiOO8csXKWCJFrc?source=applewallet">Add to Apple Wallet</a>
-        <a class="google" href="https://www.toasttab.com/giftcards/walletPass/SdiOO8csXKWCJFrc?source=googlewallet">Add to Google Wallet</a>
-        <a class="balance" href="https://www.toasttab.com/card/SdiOO8csXKWCJFrc">Check Balance</a>
+        <a class="apple" id="lnkApple" href="#">
+            <svg class="walleticon" viewBox="0 0 48 36" width="34" height="26" aria-hidden="true">
+              <rect x="2" y="1" width="44" height="26" rx="4" fill="#f5a623"/>
+              <rect x="2" y="5" width="44" height="26" rx="4" fill="#4cd964"/>
+              <rect x="2" y="9" width="44" height="26" rx="4" fill="#3aa0f3"/>
+              <path d="M2 17.5 C2 15.6 3.6 14 5.5 14 H16 c1.2 0 2.2.7 2.8 1.7 l1.6 2.6 c.8 1.3 2.2 2.1 3.7 2.1 h-.2 c1.5 0 2.9-.8 3.7-2.1 l1.6-2.6 c.6-1 1.6-1.7 2.8-1.7 h10.5 c1.9 0 3.5 1.6 3.5 3.5 V31 c0 2.2-1.8 4-4 4 H6 c-2.2 0-4-1.8-4-4 Z" fill="#f2f2f2" stroke="#d0d0d0" stroke-width=".6"/>
+            </svg>
+            <span class="wl"><small>Add to</small><span>Apple Wallet</span></span>
+          </a>
+        <a class="balance" id="lnkBalance" href="#">Check Balance</a>
       </div>
     </div>
     <div class="footer">
@@ -86,7 +174,7 @@
     <button type="button" class="close" id="closeCard">Close card</button>
   </section>
 
-  <section class="cover paper" id="cover" role="button" aria-label="Open card" tabindex="0">
+  <section class="cover paper locked" id="cover" aria-label="Card cover">
     <div class="face">
       <div class="frame"></div>
       <svg class="wreath" viewBox="0 0 200 200" aria-hidden="true">
@@ -142,38 +230,90 @@
       </svg>
       <h1>Merry Christmas</h1>
       <div class="for">For Joe, Theresa &amp; the Boys</div>
-      <div class="prompt">Swipe left or tap to open →</div>
+      <form class="pinbox" id="pinForm" autocomplete="off" novalidate>
+        <label class="pinlabel" for="pinInput">Type the PIN from your text to open</label>
+        <input id="pinInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="one-time-code" aria-label="PIN">
+        <button type="submit" id="openBtn">Open Card</button>
+        <div class="pinerr" id="pinErr" role="alert" aria-live="polite"></div>
+      </form>
+      <div class="prompt" id="prompt">Swipe left or tap to open →</div>
     </div>
     <div class="shade" id="shade"></div>
   </section>
 </main>
 <canvas id="confetti"></canvas>
-<audio id="ara" src="./ara.mp3" preload="auto" playsinline></audio>
+<canvas id="snow" aria-hidden="true"></canvas>
+<audio id="araAudio" src="./ara.mp3" preload="auto" playsinline></audio>
+<script type="application/json" id="encPayload">{"salt":"UO4mBfY3497gmsIBEzCPNQ==","iv":"gTL9yDwQlJ9WBuS+","ciphertext":"M4/o/M9w3dyf5izAgmz8KthCcOQshlCFyHyMhLA9DQD6skc1hb3CKPdh4hmUlK87A3Tj88LPbXRgZ5yhendRoDQJOxdIIBjTrodPu/dcvNheTtqZT6awaX+bLruS1p2UsWfOQs3anNiu4SLF5ZVSdPVjVyZZe1U731+tS9/SBQm2T0H76Ou5yZ0n6qpdfuC7BJLTLZOpg8Wx3ZZcbb6gKKU5iZaEqJT/+TPGmbTINjd7lNRLnm1/ZvWrbZ43SKWFk3ryzwx5GLtMudJTpqYBRN9m75KEUYR6Au3U9o0RwFxHe4QtxPLq29AcEf6ye2mt900VB4baz1E7/8kqCJ+7kkExqXqRMibxOlFQWjkT3mvUK3ap1sUcqDh/CXT/i1AOZEU7p6dLKV7ipbQ2JZkt9SCd+lP9t54juNcBupU50N8bgC3eU3hoq3Y0MxyuSYEHeESRnLgG/xZXsLHFB6Xaa4PivX8LnUarL3RGZauu902rUbA/GYqqm9MazUx6ViS900MXV8HQiYdpgix5eoEfzg9Aanlvt+M9fXWqeGbqX2x4Vo4dV0g+TRhqBwvfvxBmZckkNqpngQsa2NRqWjcKFALls0HTSOdBswa8nqo5jE/+Dl07Q3gpRkPs9LYhNJ+Ta2j0IdDn60XZqluHWOmZoKdYLoJsGP1iFbgEie6yMgt2Y1CM/hH1nqoSUYaW5bQJ/UmvcTi+aGjzflexTW5EP3cEuorLwfts1OfTq98Du+DXJx4g4sVAaGYZeiqrWTV09tGX1RqFOwOmqHCDX1dpVDLnvHWAXznpWvCmh9dTvryEIYUiXep9iqcjaoVxJGp6FYWV0hOADsV3tiioJHzECHY6MyiVpvrpbXBLY06mtxug0DKym2TmwEq6ntAipMlJau/mraz1KvEyxWuxYuMpOdY2dVpllYvUtgcd4Yu9vMansui/Nsez7LFEJYjrx+iG9ln48YfopyJOlvtv9PT5PjpqufTDrh7uSMZ8QvZ6GAX9CVBZvixCjL4="}</script>
 <script>
 (function () {
   var cover = document.getElementById('cover');
   var shade = document.getElementById('shade');
-  var audio = document.getElementById('ara');
+  var audio = document.getElementById('araAudio');
   var toggle = document.getElementById('toggleVoice');
   var replay = document.getElementById('replayVoice');
   var closeBtn = document.getElementById('closeCard');
+  var pinForm = document.getElementById('pinForm');
+  var pinInput = document.getElementById('pinInput');
+  var pinErr = document.getElementById('pinErr');
+  var pinBox = pinForm;
+  var promptEl = document.getElementById('prompt');
   var opened = false;
+  var unlocked = false;
+  var busy = false;
+  var enc = JSON.parse(document.getElementById('encPayload').textContent);
 
   function setAngle(p) {
     cover.style.transform = 'rotateY(' + (-180 * p) + 'deg)';
     shade.style.opacity = String(Math.sin(Math.PI * p) * 0.9);
   }
   function playVoice(restart) {
-    try { if (restart) audio.currentTime = 0; var pr = audio.play(); if (pr && pr.catch) pr.catch(function(){}); } catch (e) {}
+    try { audio.muted = false; if (restart) audio.currentTime = 0; var pr = audio.play(); if (pr && pr.catch) pr.catch(function(){}); } catch (e) {}
+  }
+  // iOS Safari: start playback synchronously inside the user gesture so later play() is allowed.
+  function primeAudio() {
+    try {
+      audio.muted = true;
+      var pr = audio.play();
+      if (pr && pr.then) pr.then(function () { if (!opened) { audio.pause(); audio.currentTime = 0; } audio.muted = false; }).catch(function () { audio.muted = false; });
+    } catch (e) { audio.muted = false; }
+  }
+  function b64ToBytes(s) { var bin = atob(s); var u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+  async function decryptPayload(pin) {
+    var e = new TextEncoder();
+    var salt = b64ToBytes(enc.salt), iv = b64ToBytes(enc.iv), ct = b64ToBytes(enc.ciphertext);
+    var base = await crypto.subtle.importKey('raw', e.encode(pin), 'PBKDF2', false, ['deriveKey']);
+    var key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: 100000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, ct);
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+  function applyPayload(pl) {
+    document.getElementById('qrImg').src = pl.qrDataUrl;
+    document.getElementById('lnkApple').href = pl.appleWalletUrl;
+    document.getElementById('lnkBalance').href = pl.checkBalanceUrl;
+    var ci = document.getElementById('cardInfo');
+    ci.textContent = '';
+    var l1 = document.createElement('span'); l1.className = 'lbl'; l1.textContent = 'Card # ';
+    ci.appendChild(l1); ci.appendChild(document.createTextNode(pl.cardNumber || ''));
+    var l2 = document.createElement('span'); l2.className = 'lbl'; l2.textContent = '  \u00b7  PIN ';
+    ci.appendChild(l2); ci.appendChild(document.createTextNode(pl.cardPin || ''));
+    ci._num = pl.cardNumber || '';
+  }
+  function wrongPin(msg) {
+    try { audio.pause(); audio.muted = false; } catch (e) {}
+    pinErr.textContent = msg || 'Wrong PIN — check your text';
+    pinBox.classList.remove('shake'); void pinBox.offsetWidth; pinBox.classList.add('shake');
+    pinInput.select();
   }
   function openCard(withVoice) {
-    if (opened) return;
+    if (opened || !unlocked) return;
     opened = true;
     cover.classList.add('anim');
     setAngle(1);
     setTimeout(function(){ cover.classList.add('open'); }, 50);
     if (withVoice) playVoice(true);
     burst();
+    startSnow();
   }
   function closeCard() {
     opened = false;
@@ -183,10 +323,40 @@
     setAngle(0);
     window.scrollTo(0, 0);
   }
+  async function tryUnlock(ev) {
+    if (ev) ev.preventDefault();
+    if (busy || unlocked) return;
+    var pin = (pinInput.value || '').replace(/\D/g, '');
+    pinErr.textContent = '';
+    if (pin.length !== 4) { wrongPin('Wrong PIN — check your text'); return; }
+    primeAudio(); // synchronous, inside the gesture
+    busy = true;
+    try {
+      var payload = await decryptPayload(pin);
+      applyPayload(payload);
+      unlocked = true;
+      pinForm.style.display = 'none';
+      promptEl.classList.add('show');
+      cover.classList.remove('locked');
+      cover.setAttribute('role', 'button');
+      cover.setAttribute('tabindex', '0');
+      try { pinInput.blur(); } catch (e) {}
+      openCard(false);
+      playVoice(true);
+    } catch (err) {
+      wrongPin('Wrong PIN — check your text');
+    }
+    busy = false;
+  }
+  pinForm.addEventListener('submit', tryUnlock);
+  pinInput.addEventListener('input', function () { pinInput.value = pinInput.value.replace(/\D/g, '').slice(0, 4); pinErr.textContent = ''; });
+  ['pointerdown', 'pointerup', 'click', 'touchstart'].forEach(function (t) {
+    pinForm.addEventListener(t, function (e) { e.stopPropagation(); });
+  });
 
   var sx = 0, sy = 0, tracking = false, dragging = false, w = 300, prog = 0;
   cover.addEventListener('pointerdown', function (e) {
-    if (opened) return;
+    if (opened || !unlocked) return;
     tracking = true; dragging = false; sx = e.clientX; sy = e.clientY; prog = 0;
     w = cover.offsetWidth || 300;
     cover.classList.remove('anim');
@@ -202,7 +372,7 @@
     }
   });
   function endDrag(e) {
-    if (!tracking) return;
+    if (!tracking || !unlocked) return;
     tracking = false;
     var dx = e.clientX - sx, dy = e.clientY - sy;
     cover.classList.add('anim');
@@ -225,7 +395,59 @@
   audio.addEventListener('play', updateToggle);
   audio.addEventListener('pause', updateToggle);
   audio.addEventListener('ended', updateToggle);
-  closeBtn.addEventListener('click', closeCard);
+
+  // Diagonal snowstorm (upper-right -> lower-left), canvas only, no dependencies.
+  var snowCanvas = document.getElementById('snow'), sctx = snowCanvas.getContext('2d');
+  var flakes = [], snowRaf = null, snowStart = 0, snowLast = 0, snowOn = false;
+  function snowSize() { var d = Math.min(window.devicePixelRatio || 1, 2); snowCanvas.width = innerWidth * d; snowCanvas.height = innerHeight * d; sctx.setTransform(d, 0, 0, d, 0, 0); }
+  window.addEventListener('resize', snowSize); snowSize();
+  function mkFlake(initial) {
+    var depth = Math.random(); // 0 far .. 1 near
+    var f = { depth: depth, r: 1.2 + depth * 3.6 + Math.random() * 0.8, sway: Math.random() * Math.PI * 2, swaySpeed: 0.8 + Math.random() * 1.6, drift: 0.6 + Math.random() * 0.8 };
+    if (initial) { f.x = Math.random() * innerWidth * 1.3; f.y = -20 - Math.random() * innerHeight * 0.8; }
+    else if (Math.random() < 0.6) { f.x = innerWidth * (0.3 + Math.random() * 0.9); f.y = -10 - Math.random() * 40; }
+    else { f.x = innerWidth + 10 + Math.random() * 40; f.y = Math.random() * innerHeight * 0.7; }
+    return f;
+  }
+  function startSnow() {
+    flakes = [];
+    for (var i = 0; i < 150; i++) flakes.push(mkFlake(true));
+    snowOn = true; snowStart = performance.now(); snowLast = snowStart;
+    if (!snowRaf) snowRaf = requestAnimationFrame(snowTick);
+  }
+  function snowTick(now) {
+    var dt = Math.min(0.05, (now - snowLast) / 1000); snowLast = now;
+    var t = (now - snowStart) / 1000;
+    // burst for ~3.5s, then ease into a gentle drift; stop entirely after ~14s
+    var burst = t < 3.5 ? 1 : Math.max(0, 1 - (t - 3.5) / 2.5);
+    var fadeOut = t > 11 ? Math.max(0, 1 - (t - 11) / 3) : 1;
+    var active = Math.round(45 + 105 * burst);
+    var gust = 1 + 0.35 * Math.sin(t * 1.3) * (0.4 + 0.6 * burst);
+    sctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      var speed = (40 + f.depth * 90) * (0.55 + 0.9 * burst) * gust;
+      f.sway += f.swaySpeed * dt;
+      var turb = Math.sin(f.sway) * (8 + 14 * f.depth);
+      f.x += (-speed * 0.75 + turb * f.drift) * dt * 1.6;
+      f.y += (speed + Math.cos(f.sway * 0.7) * 6) * dt * 1.4;
+      if (f.y > innerHeight + 12 || f.x < -12) { if (i < active && fadeOut > 0) { flakes[i] = mkFlake(false); } else { f.dead = true; } continue; }
+      if (i >= active) continue;
+      var alpha = (0.35 + 0.6 * f.depth) * fadeOut;
+      sctx.beginPath();
+      sctx.fillStyle = 'rgba(255,255,255,' + Math.min(1, alpha + 0.15).toFixed(3) + ')';
+      sctx.shadowColor = 'rgba(120,140,165,' + (0.55 * fadeOut).toFixed(3) + ')'; sctx.shadowBlur = 3 + 4 * f.depth;
+      sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      sctx.fill();
+    }
+    sctx.shadowBlur = 0;
+    flakes = flakes.filter(function (f) { return !f.dead; });
+    if (snowOn && fadeOut > 0 && flakes.length) snowRaf = requestAnimationFrame(snowTick);
+    else { snowRaf = null; snowOn = false; sctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+  function stopSnow() { snowOn = false; if (snowRaf) cancelAnimationFrame(snowRaf); snowRaf = null; flakes = []; sctx.clearRect(0, 0, innerWidth, innerHeight); }
+  closeBtn.addEventListener('click', function () { stopSnow(); closeCard(); });
+  document.getElementById('cardInfo').addEventListener('click', function () { var n = (this._num || '').replace(/\s/g, ''); if (n && navigator.clipboard) { try { navigator.clipboard.writeText(n); } catch (e) {} } });
 
   var canvas = document.getElementById('confetti'), ctx = canvas.getContext('2d');
   var parts = [], raf = null;
